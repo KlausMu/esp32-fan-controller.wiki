@@ -13,10 +13,10 @@ See <a href="https://esp32.com/viewtopic.php?f=19&t=13679&start=10#p54049">https
 With an oscilloscope you can see the difference between using an RC circuit and not.
 #### Tacho signal without RC circuit, only pullup
 <a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/osci_tacho_noRC.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/osci_tacho_noRC.png"></a><br>
-Even the oscilloscope hardly cannot correctly determine the frequency of the signal. Correct value (with RC circuit) would be something like 38.5 kHz.
+Even the oscilloscope hardly cannot correctly determine the frequency of the signal. Correct value (with RC circuit) would be something like 38.5 Hz.
 #### Tacho signal with RC circuit
 <a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/osci_tacho_withRC.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/osci_tacho_withRC.png"></a><br>
-Much cleaner signal, stable at least for the oscilloscope. Oscilloscope measured 38.5 kHz (*60/2=1155 rpm), whereas ESP32 measured 1260 rpm at the same time. This 10% difference is probably because of the still not very clean signal.
+Much cleaner signal, stable at least for the oscilloscope. Oscilloscope measured 38.5 Hz (*60/2=1155 rpm), whereas ESP32 measured 1260 rpm at the same time. This 10% difference is probably because of the still not very clean signal.
 
 
 ### 5V for fan pwm and tacho vs. 3.3V for ESP32
