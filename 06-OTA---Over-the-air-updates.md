@@ -21,7 +21,7 @@ Activate OTA via sending a MQTT message to "esp32_fan_controller/cmnd/OTA" with 
 
 Same holds for using a seperate thread for checking for OTA updates. Creating a seperate thread for this takes also about 10k of heap space, so I don't recommend it. I had instability issues when doing it that way. It's also fine to check for OTA updates in the main loop.
 
-### Serial logging
+## Serial logging
 If you have no serial connection, how can you get debug messages? For this I'm using the library <a href="https://github.com/jandrassy/TelnetStream">jandrassy/TelnetStream</a>. Instead of using "Serial.print(...)" you simply use "TelnetStream.print(...)". Then you can use a telnet connection to your ESP32 to get debug messages.
 
 But what if you sometimes want to have debug messages via serial connection and sometimes via TelnetStream? Always changing the code from "Serial.print(...)" to "TelnetStream.print(...)" and back is not a good solution. For this I created a class called "LogStreamClass". Now in your code you can simply write "Log.printf(format, ...)". In "config.h" you can define one or both of
