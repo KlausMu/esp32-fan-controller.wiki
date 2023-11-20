@@ -244,7 +244,15 @@ stat/ACTUALTEMP</td>
 <td>esp32_fan_controller/<br>
 tele/STATE1</td>
 <td>example:<br>{"ActTemp":21.46, "pres":998.14, "alt":115.50, "hum":67.65, "TargTemp":27.00}</td>
-<td>Sent every 10 seconds. Only "hum" is used by the HA device which is automatically created by discovery. All others, including "ActTemp" and "TargTemp", can be used by other MQTT clients or if you manually create your entities</td>
+<td>Sent every 10 seconds. Values are used in the climate ("hum") and in the sensors.</td>
+<td></td><td></td><td></td>
+</tr>
+
+<tr>
+<td>esp32_fan_controller/<br>
+tele/STATE2</td>
+<td>example:<br>{"rpm":1200, "pwm":120}</td>
+<td>Sent every 10 seconds. Values are used in the sensors.</td>
 <td></td><td></td><td></td>
 </tr>
 
