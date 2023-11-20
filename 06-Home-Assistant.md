@@ -2,7 +2,7 @@
 The ESP32 fan controller will automatically be integrated into your Home Assistant installation via <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>.
 Thanks a lot for the contribution from <a href="https://github.com/s4saken">s4saken</a> and <a href="https://github.com/nhangeland">Niklas</a>.
 
-This is the discovery message sent by the esp32 fan controller:
+These are the discovery messages for the climate and sensors sent by the esp32 fan controller:
 <table>
 <tr>
 <th>Topic</th> <th>Payload</th>
