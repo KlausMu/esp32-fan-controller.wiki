@@ -2,21 +2,11 @@
 The ESP32 fan controller will automatically be integrated into your Home Assistant installation via <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>.
 Thanks a lot for the contribution from <a href="https://github.com/s4saken">s4saken</a> and <a href="https://github.com/nhangeland">Niklas</a>.
 
-The following table shows how subscriptions and messages are used to control the esp32 fan controller with Home Assistant.
-
+This is the discovery message sent by the esp32 fan controller:
 <table>
 <tr>
-<th>Topic</th> <th>Payload</th> <th>when will it be send</th> <th>send when fan controller boots</th> <th>send when HA reports "online"</th> <th>Retain</th>
+<th>Topic</th> <th>Payload</th>
 </tr>
-
-<tr>
-<td>homeassistant/status</td>
-<td>{online,offline}<br>
-means: either "online" or "offline" is used as payload</td>
-<td>Home Assistant is sending its state in this topic. The fan controller subscribes to this topic. When "online" is received, the fan controller reacts accordingly, so that the device in HA gets available again. See below.</td>
-<td></td><td></td><td></td>
-</tr>
-
 <tr>
 <td>homeassistant/climate/
 esp32_fan_controller/config</td>
@@ -49,6 +39,30 @@ esp32_fan_controller/config</td>
       "manufacturer":"KlausMu"}
 }
 ```
+</td>
+</tr>
+</table>
+
+The following table shows how subscriptions and messages are used to control the esp32 fan controller with Home Assistant.
+
+<table>
+<tr>
+<th>Topic</th> <th>Payload</th> <th>when will it be send</th> <th>send when fan controller boots</th> <th>send when HA reports "online"</th> <th>Retain</th>
+</tr>
+
+<tr>
+<td>homeassistant/status</td>
+<td>{online,offline}<br>
+means: either "online" or "offline" is used as payload</td>
+<td>Home Assistant is sending its state in this topic. The fan controller subscribes to this topic. When "online" is received, the fan controller reacts accordingly, so that the device in HA gets available again. See below.</td>
+<td></td><td></td><td></td>
+</tr>
+
+<tr>
+<td>homeassistant/climate/
+esp32_fan_controller/config</td>
+<td>
+see table above
 </td>
 <td></td><td>x</td><td>x</td><td></td>
 </tr>
