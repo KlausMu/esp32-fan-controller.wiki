@@ -1,7 +1,101 @@
-<a href="https://www.home-assistant.io/">Home Assistant</a> is an open source home automation software.
+# MQTT discovery
+The ESP32 fan controller will automatically be integrated into your Home Assistant installation via <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>.
+Thanks a lot for the contribution from <a href="https://github.com/s4saken">s4saken</a> and <a href="https://github.com/nhangeland">Niklas</a>.
 
-The ESP32 fan controller will be automatically integrated into your Home Assistant installation via <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>.
-Thanks a lot for the contribution by <a href="https://github.com/nhangeland">Niklas</a>.
+The following table shows how subscriptions and messages are used to control the esp32 fan controller with Home Assistant.
+
+<table>
+<tr>
+<th>Topic</th> <th>Payload</th> <th>when will it be send</th> <th>send when fan controller boots</th> <th>send when HA reports "online"</th> <th>Retain</th>
+</tr>
+
+<tr>
+<td>homeassistant/status</td>
+<td>{online,offline}<br>
+means: either "online" or "offline" is used as payload</td>
+<td>Home Assistant is sending its state in this topic. The fan controller subscribes to this topic. When "online" is received, the fan controller reacts accordingly, so that the device in HA gets available again. See below.</td>
+<td></td><td></td><td></td>
+</tr>
+
+<tr>
+<td>homeassistant/climate/
+esp32_fan_controller/config</td>
+<td>
+    
+```json
+{
+  "name":null,
+  "unique_id":"esp32_fan_controller",
+  "object_id":"esp32_fan_controller",
+  "~": "esp32_fan_controller",
+  "icon":"mdi:fan",
+  "min_temp":10,
+  "max_temp":50,
+  "temp_step":1.0,
+  "precision":1.0,
+  "current_humidity_topic":"~/tele/STATE1",
+  "current_humidity_template":"{{value_json.hum}}",
+  "current_temperature_topic":"~/stat/ACTUALTEMP",
+  "temperature_command_topic":"~/cmnd/TARGETTEMP",
+  "temperature_state_topic":"~/stat/TARGETTEMP",
+  "modes":["off", "fan_only"],
+  "mode_command_topic":"~/cmnd/MODE",
+  "mode_state_topic":"~/stat/MODE",
+  "availability_topic":"~/stat/STATUS",
+  "dev":{
+      "name":"Fan Controller",
+      "model":"esp32_fan_controller",
+      "identifiers":["esp32_fan_controller"],
+      "manufacturer":"KlausMu"}
+}
+```
+</td>
+<td></td><td>x</td><td>x</td><td></td>
+</tr>
+
+<tr>
+<td>esp32_fan_controller/stat/STATUS</td>
+<td>{online,offline}<br>
+means: either "online" or "offline" is used as payload</td>
+<td></td><td>x<br>(payload "online" is sent)</td><td>x<br>(payload "online" is sent)</td><td>"offline" will be send as last will with retain flag set</td>
+</tr>
+
+<tr>
+<td>esp32_fan_controller/cmnd/MODE<br>
+esp32_fan_controller/stat/MODE</td>
+<td>{fan_only,off}<br>
+means: either "fan_only" or "off" is used as payload</td>
+<td>HA is sending the "cmnd" topic.<br>Must be confirmed by the fan controller with the same payload to the "stat" topic.</td>
+<td></td><td></td><td></td>
+</tr>
+
+<tr>
+<td>esp32_fan_controller/cmnd/TARGETTEMP<br>
+esp32_fan_controller/stat/TARGETTEMP</td>
+<td>target temperature as floating point number<br>"." is used as decimal separator<br>example: 21.0</td>
+<td>HA is sending the "cmnd" topic.<br>Must be confirmed by the fan controller with the same payload to the "stat" topic.</td>
+<td>x<br>(topic "stat" is used)</td><td>x<br>(topic "stat" is used)</td><td></td>
+</tr>
+
+<tr>
+<td>esp32_fan_controller/stat/ACTUALTEMP</td>
+<td>the fan controller is reporting the actual temperature as floating point<br>example: 25.43</td>
+<td>Only send by the fan controller. Whenever the temperature changes, at most once per second</td>
+<td></td><td></td><td></td>
+</tr>
+
+<tr>
+<td>esp32_fan_controller/tele/STATE1</td>
+<td>example: {"ActTemp":21.46,"pres":998.14,"alt":115.50, "hum":67.65,"TargTemp":27.00}</td>
+<td>Send every 10 seconds. Only "hum" is used by the HA device which is automatically created by discovery. All others, including "ActTemp" and "TargTemp", can be used by other MQTT clients or if you manually create your entities</td>
+<td></td><td></td><td></td>
+</tr>
+
+</table>
+
+
+# Integration in Home Assistant
+<a href="https://www.home-assistant.io/">Home Assistant</a> is an open source home automation software.
 
 This is how the ESP32 fan controller looks like in the Dashboard when the <a href="https://www.home-assistant.io/dashboards/thermostat/">Thermostat Card</a> is used.
 
