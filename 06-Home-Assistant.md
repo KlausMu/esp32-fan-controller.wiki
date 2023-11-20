@@ -8,7 +8,7 @@ This is the discovery message sent by the esp32 fan controller:
 <th>Topic</th> <th>Payload</th>
 </tr>
 <tr>
-<td>homeassistant/climate/
+<td>homeassistant/climate/<br>
 esp32_fan_controller/config</td>
 <td>
     
@@ -41,6 +41,137 @@ esp32_fan_controller/config</td>
 ```
 </td>
 </tr>
+
+<tr>
+<td>homeassistant/sensor/<br>
+esp32_fan_controller/humidity/config</td>
+<td>
+    
+```json
+{
+  "name":"Humidity",
+  "unique_id":"esp32_fan_controller_humidity",
+  "object_id":"esp32_fan_controller_humidity",
+  "~": "esp32_fan_controller",
+  "state_topic":"~/tele/STATE1",
+  "value_template":"{{ value_json.hum }}",
+  "device_class":"humidity",
+  "unit_of_measurement":"%",
+  "state_class":"measurement",
+  "dev":{
+      "name":"Fan Controller",
+      "model":"esp32_fan_controller",
+      "identifiers":["esp32_fan_controller"],
+      "manufacturer":"KlausMu"}
+}
+```
+</td>
+</tr>
+
+<tr>
+<td>homeassistant/sensor/<br>
+esp32_fan_controller/temperature/config</td>
+<td>
+    
+```json
+{
+  "name":"Temperature",
+  "unique_id":"esp32_fan_controller_temperature",
+  "object_id":"esp32_fan_controller_temperature",
+  "~": "esp32_fan_controller",
+  "state_topic":"~/tele/STATE1",
+  "value_template":"{{ value_json.ActTemp }}",
+  "device_class":"temperature",
+  "unit_of_measurement":"°C",
+  "state_class":"measurement",
+  "dev":{
+      "name":"Fan Controller",
+      "model":"esp32_fan_controller",
+      "identifiers":["esp32_fan_controller"],
+      "manufacturer":"KlausMu"}
+}
+```
+</td>
+</tr>
+
+<tr>
+<td>homeassistant/sensor/<br>
+esp32_fan_controller/pressure/config</td>
+<td>
+    
+```json
+{
+  "name":"Pressure",
+  "unique_id":"esp32_fan_controller_pressure",
+  "object_id":"esp32_fan_controller_pressure",
+  "~": "esp32_fan_controller",
+  "state_topic":"~/tele/STATE1",
+  "value_template":"{{ value_json.pres }}",
+  "device_class":"atmospheric_pressure",
+  "unit_of_measurement":"hPa",
+  "state_class":"measurement",
+  "dev":{
+      "name":"Fan Controller",
+      "model":"esp32_fan_controller",
+      "identifiers":["esp32_fan_controller"],
+      "manufacturer":"KlausMu"}
+}
+```
+</td>
+</tr>
+
+<tr>
+<td>homeassistant/sensor/<br>
+esp32_fan_controller/altitude/config</td>
+<td>
+    
+```json
+{
+  "name":"Altitude",
+  "unique_id":"esp32_fan_controller_altitude",
+  "object_id":"esp32_fan_controller_altitude",
+  "~": "esp32_fan_controller",
+  "state_topic":"~/tele/STATE1",
+  "value_template":"{{ value_json.alt }}",
+  "device_class":"distance",
+  "unit_of_measurement":"m",
+  "state_class":"measurement",
+  "dev":{
+      "name":"Fan Controller",
+      "model":"esp32_fan_controller",
+      "identifiers":["esp32_fan_controller"],
+      "manufacturer":"KlausMu"}
+}
+```
+</td>
+</tr>
+
+<tr>
+<td>homeassistant/sensor/<br>
+esp32_fan_controller/rpm/config</td>
+<td>
+    
+```json
+{
+  "name":"RPM",
+  "unique_id":"esp32_fan_controller_RPM",
+  "object_id":"esp32_fan_controller_RPM",
+  "~": "esp32_fan_controller",
+  "state_topic":"~/tele/STATE2",
+  "value_template":"{{ value_json.rpm }}",
+  "device_class":"frequency",
+  "unit_of_measurement":"rpm",
+  "state_class":"measurement",
+  "dev":{
+      "name":"Fan Controller",
+      "model":"esp32_fan_controller",
+      "identifiers":["esp32_fan_controller"],
+      "manufacturer":"KlausMu"}
+}
+```
+</td>
+</tr>
+
 </table>
 
 The following table shows how subscriptions and messages are used to control the esp32 fan controller with Home Assistant.
@@ -59,16 +190,21 @@ means: either "online" or "offline" is used as payload</td>
 </tr>
 
 <tr>
-<td>homeassistant/climate/
-esp32_fan_controller/config</td>
+<td>homeassistant/climate/<br>esp32_fan_controller/config<br>
+homeassistant/sensor/<br>esp32_fan_controller/humidity/config<br>
+homeassistant/sensor/<br>esp32_fan_controller/temperature/config<br>
+homeassistant/sensor/<br>esp32_fan_controller/pressure/config<br>
+homeassistant/sensor/<br>esp32_fan_controller/altitude/config<br>
+homeassistant/sensor/<br>esp32_fan_controller/rpm/config<br>
+</td>
 <td>
 see table above
 </td>
-<td></td><td>x</td><td>x</td><td></td>
+<td>these are the actual discovery messages for the climate and sensors</td><td>x</td><td>x</td><td></td>
 </tr>
 
 <tr>
-<td>esp32_fan_controller/
+<td>esp32_fan_controller/<br>
 stat/STATUS</td>
 <td>{online,offline}<br>
 means: either "online" or "offline" is used as payload</td>
@@ -76,9 +212,9 @@ means: either "online" or "offline" is used as payload</td>
 </tr>
 
 <tr>
-<td>esp32_fan_controller/
+<td>esp32_fan_controller/<br>
 cmnd/MODE<br>
-esp32_fan_controller/
+esp32_fan_controller/<br>
 stat/MODE</td>
 <td>{fan_only,off}<br>
 means: either "fan_only" or "off" is used as payload</td>
@@ -87,9 +223,9 @@ means: either "fan_only" or "off" is used as payload</td>
 </tr>
 
 <tr>
-<td>esp32_fan_controller/
+<td>esp32_fan_controller/<br>
 cmnd/TARGETTEMP<br>
-esp32_fan_controller/
+esp32_fan_controller/<br>
 stat/TARGETTEMP</td>
 <td>target temperature as floating point number<br>"." is used as decimal separator<br>example: 21.0</td>
 <td>HA is sending the "cmnd" topic.<br>Must be confirmed by the fan controller with the same payload to the "stat" topic.</td>
@@ -97,7 +233,7 @@ stat/TARGETTEMP</td>
 </tr>
 
 <tr>
-<td>esp32_fan_controller/
+<td>esp32_fan_controller/<br>
 stat/ACTUALTEMP</td>
 <td>the fan controller is reporting the actual temperature as floating point<br>example: 25.43</td>
 <td>Only sent by the fan controller. Whenever the temperature changes, at most once per second</td>
@@ -105,7 +241,7 @@ stat/ACTUALTEMP</td>
 </tr>
 
 <tr>
-<td>esp32_fan_controller/
+<td>esp32_fan_controller/<br>
 tele/STATE1</td>
 <td>example:<br>{"ActTemp":21.46, "pres":998.14, "alt":115.50, "hum":67.65, "TargTemp":27.00}</td>
 <td>Sent every 10 seconds. Only "hum" is used by the HA device which is automatically created by discovery. All others, including "ActTemp" and "TargTemp", can be used by other MQTT clients or if you manually create your entities</td>
