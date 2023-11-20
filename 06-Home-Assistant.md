@@ -47,7 +47,7 @@ The following table shows how subscriptions and messages are used to control the
 
 <table>
 <tr>
-<th style="width:20%">Topic</th> <th style="width:20%">Payload</th> <th style="width:45%">Remark</th> <th style="width:5%">send when fan controller boots</th> <th style="width:5%">send when HA reports "online"</th> <th style="width:5%">Retain</th>
+<th style="width:20%">Topic</th> <th style="width:20%">Payload</th> <th style="width:45%">Remark</th> <th style="width:5%">sent when fan controller boots</th> <th style="width:5%">sent when HA reports "online"</th> <th style="width:5%">Retain</th>
 </tr>
 
 <tr>
@@ -72,7 +72,7 @@ see table above
 stat/STATUS</td>
 <td>{online,offline}<br>
 means: either "online" or "offline" is used as payload</td>
-<td></td><td>x<br>(payload "online" is sent)</td><td>x<br>(payload "online" is sent)</td><td>"offline" will be send as last will with retain flag set</td>
+<td></td><td>x<br>(payload "online" is sent)</td><td>x<br>(payload "online" is sent)</td><td>"offline" will be sent as last will with retain flag set</td>
 </tr>
 
 <tr>
@@ -100,7 +100,7 @@ stat/TARGETTEMP</td>
 <td>esp32_fan_controller/
 stat/ACTUALTEMP</td>
 <td>the fan controller is reporting the actual temperature as floating point<br>example: 25.43</td>
-<td>Only send by the fan controller. Whenever the temperature changes, at most once per second</td>
+<td>Only sent by the fan controller. Whenever the temperature changes, at most once per second</td>
 <td></td><td></td><td></td>
 </tr>
 
@@ -108,7 +108,7 @@ stat/ACTUALTEMP</td>
 <td>esp32_fan_controller/
 tele/STATE1</td>
 <td>example:<br>{"ActTemp":21.46, "pres":998.14, "alt":115.50, "hum":67.65, "TargTemp":27.00}</td>
-<td>Send every 10 seconds. Only "hum" is used by the HA device which is automatically created by discovery. All others, including "ActTemp" and "TargTemp", can be used by other MQTT clients or if you manually create your entities</td>
+<td>Sent every 10 seconds. Only "hum" is used by the HA device which is automatically created by discovery. All others, including "ActTemp" and "TargTemp", can be used by other MQTT clients or if you manually create your entities</td>
 <td></td><td></td><td></td>
 </tr>
 
