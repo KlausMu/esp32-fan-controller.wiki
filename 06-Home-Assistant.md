@@ -54,15 +54,18 @@ esp32_fan_controller/config</td>
 </tr>
 
 <tr>
-<td>esp32_fan_controller/stat/STATUS</td>
+<td>esp32_fan_controller/
+stat/STATUS</td>
 <td>{online,offline}<br>
 means: either "online" or "offline" is used as payload</td>
 <td></td><td>x<br>(payload "online" is sent)</td><td>x<br>(payload "online" is sent)</td><td>"offline" will be send as last will with retain flag set</td>
 </tr>
 
 <tr>
-<td>esp32_fan_controller/cmnd/MODE<br>
-esp32_fan_controller/stat/MODE</td>
+<td>esp32_fan_controller/
+cmnd/MODE<br>
+esp32_fan_controller/
+stat/MODE</td>
 <td>{fan_only,off}<br>
 means: either "fan_only" or "off" is used as payload</td>
 <td>HA is sending the "cmnd" topic.<br>Must be confirmed by the fan controller with the same payload to the "stat" topic.</td>
@@ -70,22 +73,26 @@ means: either "fan_only" or "off" is used as payload</td>
 </tr>
 
 <tr>
-<td>esp32_fan_controller/cmnd/TARGETTEMP<br>
-esp32_fan_controller/stat/TARGETTEMP</td>
+<td>esp32_fan_controller/
+cmnd/TARGETTEMP<br>
+esp32_fan_controller/
+stat/TARGETTEMP</td>
 <td>target temperature as floating point number<br>"." is used as decimal separator<br>example: 21.0</td>
 <td>HA is sending the "cmnd" topic.<br>Must be confirmed by the fan controller with the same payload to the "stat" topic.</td>
 <td>x<br>(topic "stat" is used)</td><td>x<br>(topic "stat" is used)</td><td></td>
 </tr>
 
 <tr>
-<td>esp32_fan_controller/stat/ACTUALTEMP</td>
+<td>esp32_fan_controller/
+stat/ACTUALTEMP</td>
 <td>the fan controller is reporting the actual temperature as floating point<br>example: 25.43</td>
 <td>Only send by the fan controller. Whenever the temperature changes, at most once per second</td>
 <td></td><td></td><td></td>
 </tr>
 
 <tr>
-<td>esp32_fan_controller/tele/STATE1</td>
+<td>esp32_fan_controller/
+tele/STATE1</td>
 <td>example: {"ActTemp":21.46,"pres":998.14,"alt":115.50, "hum":67.65,"TargTemp":27.00}</td>
 <td>Send every 10 seconds. Only "hum" is used by the HA device which is automatically created by discovery. All others, including "ActTemp" and "TargTemp", can be used by other MQTT clients or if you manually create your entities</td>
 <td></td><td></td><td></td>
