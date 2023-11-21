@@ -148,6 +148,31 @@ esp32_fan_controller/altitude/config</td>
 
 <tr>
 <td>homeassistant/sensor/<br>
+esp32_fan_controller/pwm/config</td>
+<td>
+    
+```json
+{
+  "name":"PWM",
+  "unique_id":"esp32_fan_controller_PWM",
+  "object_id":"esp32_fan_controller_PWM",
+  "~": "esp32_fan_controller",
+  "state_topic":"~/tele/STATE2",
+  "value_template":"{{ value_json.pwm }}",
+  "device_class":"frequency",
+  "state_class":"measurement",
+  "dev":{
+      "name":"Fan Controller",
+      "model":"esp32_fan_controller",
+      "identifiers":["esp32_fan_controller"],
+      "manufacturer":"KlausMu"}
+}
+```
+</td>
+</tr>
+
+<tr>
+<td>homeassistant/sensor/<br>
 esp32_fan_controller/rpm/config</td>
 <td>
     
@@ -196,6 +221,7 @@ homeassistant/sensor/<br>esp32_fan_controller/temperature/config<br>
 homeassistant/sensor/<br>esp32_fan_controller/pressure/config<br>
 homeassistant/sensor/<br>esp32_fan_controller/altitude/config<br>
 homeassistant/sensor/<br>esp32_fan_controller/rpm/config<br>
+homeassistant/sensor/<br>esp32_fan_controller/pwm/config<br>
 </td>
 <td>
 see table above
