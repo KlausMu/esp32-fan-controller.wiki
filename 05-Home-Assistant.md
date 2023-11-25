@@ -22,7 +22,7 @@ esp32_fan_controller/config</td>
   "min_temp":10,
   "max_temp":50,
   "temp_step":1.0,
-  "precision":1.0,
+  "precision":0.1,
   "current_humidity_topic":"~/tele/STATE1",
   "current_humidity_template":"{{value_json.hum | round(0)}}",
   "current_temperature_topic":"~/stat/ACTUALTEMP",
