@@ -159,7 +159,6 @@ esp32_fan_controller/pwm/config</td>
   "~": "esp32_fan_controller",
   "state_topic":"~/tele/STATE2",
   "value_template":"{{ value_json.pwm }}",
-  "device_class":"frequency",
   "state_class":"measurement",
   "dev":{
       "name":"Fan Controller",
@@ -184,8 +183,6 @@ esp32_fan_controller/rpm/config</td>
   "~": "esp32_fan_controller",
   "state_topic":"~/tele/STATE2",
   "value_template":"{{ value_json.rpm }}",
-  "device_class":"frequency",
-  "unit_of_measurement":"rpm",
   "state_class":"measurement",
   "dev":{
       "name":"Fan Controller",
