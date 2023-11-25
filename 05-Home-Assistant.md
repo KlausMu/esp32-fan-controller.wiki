@@ -287,7 +287,7 @@ tele/STATE2</td>
 
 This is how the ESP32 fan controller looks like in the Dashboard when the <a href="https://www.home-assistant.io/dashboards/thermostat/">Thermostat Card</a> is used.
 
-<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_Thermostat_Card.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_Thermostat_Card.png"></a>
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card.png"></a>
 
 # Requirements
 * working Home Assistant installation
@@ -302,14 +302,16 @@ In file "config.h" you have to uncomment
 ```
 Please also set up everything in "config.h" according to your environment so that WiFi and MQTT are running.
 
-After flashing and rebooting the ESP32, please wait some seconds, then you should see in Home Assistant the following entity ("Settings" - "Devices & services"):
+After flashing and rebooting the ESP32, please wait some seconds, then you should see in Home Assistant the following entities and device ("Settings" - "Devices & services"):
 
-<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_entity.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_entity.png"></a>
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_entity.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_entity.png"></a>
+
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_device.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_device.png"></a>
 
 The new entity is a <a href="https://developers.home-assistant.io/docs/core/entity/climate/">Climate Entity</a>
 You can simply click on the entity to see an automatically generated Thermostat Card.
 
 Via click on "history" you can see the history of the "current temperature" and "target temperature".
 
-<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_history.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_history.png"></a>
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail.png"></a>
 
