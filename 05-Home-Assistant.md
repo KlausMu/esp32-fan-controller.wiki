@@ -1,3 +1,41 @@
+# Integration in Home Assistant
+<a href="https://www.home-assistant.io/">Home Assistant</a> is an open source home automation software.
+
+The esp32 fan controller can automatically be detected via <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>. So with almost no effort you have a nice looking integration into HA.
+
+
+
+In "climate mode", this is how the ESP32 fan controller looks like in the dashboard when the <a href="https://www.home-assistant.io/dashboards/thermostat/">Thermostat Card</a> is used.
+
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_small.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_small.png"></a> <a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail_small.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail_small.png"></a>
+
+# Requirements
+* working Home Assistant installation
+* working ESP32 fan controller with MQTT and Home Assistant discovery activated
+* running MQTT broker (a standalone one like <a href="https://mosquitto.org/">Mosquitto</a> or the one from Home Assistant)
+* working connection between Home Assistant and the MQTT broker. Working connection between ESP32 and the MQTT broker.
+
+# Integration
+In file "config.h" you have to uncomment
+```
+  #define useHomeassistant
+```
+Please also set up everything in "config.h" according to your environment so that WiFi and MQTT are running.
+
+After flashing and rebooting the ESP32, please wait some seconds, then you should see in Home Assistant the following entities and device ("Settings" - "Devices & services"):
+
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_entity.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_entity.png"></a>
+
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_device.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_device.png"></a>
+
+The new entity is a <a href="https://developers.home-assistant.io/docs/core/entity/climate/">Climate Entity</a>
+You can simply click on the entity to see an automatically generated Thermostat Card.
+
+Via click on "history" you can see the history of the "current temperature" and "target temperature".
+
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail.png"></a>
+
+
 # MQTT discovery
 The ESP32 fan controller will automatically be integrated into your Home Assistant installation via <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>.
 Thanks a lot for the contribution from <a href="https://github.com/s4saken">s4saken</a> and <a href="https://github.com/nhangeland">Niklas</a>.
@@ -281,37 +319,4 @@ tele/STATE2</td>
 
 </table>
 
-
-# Integration in Home Assistant
-<a href="https://www.home-assistant.io/">Home Assistant</a> is an open source home automation software.
-
-This is how the ESP32 fan controller looks like in the Dashboard when the <a href="https://www.home-assistant.io/dashboards/thermostat/">Thermostat Card</a> is used.
-
-<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card.png"></a>
-
-# Requirements
-* working Home Assistant installation
-* working ESP32 fan controller with MQTT and Home Assistant discovery activated
-* running MQTT broker (a standalone one like <a href="https://mosquitto.org/">Mosquitto</a> or the one from Home Assistant)
-* working connection between Home Assistant and the MQTT broker. Working connection between ESP32 and the MQTT broker.
-
-# Integration
-In file "config.h" you have to uncomment
-```
-  #define useHomeassistant
-```
-Please also set up everything in "config.h" according to your environment so that WiFi and MQTT are running.
-
-After flashing and rebooting the ESP32, please wait some seconds, then you should see in Home Assistant the following entities and device ("Settings" - "Devices & services"):
-
-<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_entity.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_entity.png"></a>
-
-<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_device.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_device.png"></a>
-
-The new entity is a <a href="https://developers.home-assistant.io/docs/core/entity/climate/">Climate Entity</a>
-You can simply click on the entity to see an automatically generated Thermostat Card.
-
-Via click on "history" you can see the history of the "current temperature" and "target temperature".
-
-<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail.png"></a>
 
