@@ -3,11 +3,15 @@
 
 The esp32 fan controller can automatically be detected via <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>. So with almost no effort you have a nice looking integration into HA.
 
-
-
+## Climate mode
 In "climate mode", this is how the ESP32 fan controller looks like in the dashboard when the <a href="https://www.home-assistant.io/dashboards/thermostat/">Thermostat Card</a> is used.
 
 <a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_small.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_small.png"></a> <a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail_small.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail_small.png"></a>
+
+## Fan mode
+In "fan mode", this is how the ESP32 fan controller looks like in the dashboard.
+
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_fan_card_small.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_fan_card_small.png"></a> <a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_fan_card_detail_small.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_fan_card_detail_small.png"></a>
 
 # Requirements
 * working Home Assistant installation
@@ -18,12 +22,13 @@ In "climate mode", this is how the ESP32 fan controller looks like in the dashbo
 # Integration
 In file "config.h" you have to uncomment
 ```
-  #define useHomeassistant
+  #define useHomeassistantMQTTDiscovery
 ```
-Please also set up everything in "config.h" according to your environment so that WiFi and MQTT are running.
+Please also set up everything in "config.h" and "config_override.h" according to your environment so that WiFi and MQTT are running.
 
 After flashing and rebooting the ESP32, please wait some seconds, then you should see in Home Assistant the following entities and device ("Settings" - "Devices & services"):
 
+## Climate mode
 <a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_entity.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_entity.png"></a>
 
 <a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_device.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_device.png"></a>
@@ -33,14 +38,18 @@ You can simply click on the entity to see an automatically generated Thermostat 
 
 Via click on "history" you can see the history of the "current temperature" and "target temperature".
 
-<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_climate_card_detail.png"></a>
+## Fan mode
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_fan_entity.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_fan_entity.png"></a>
 
+<a href="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_fan_device.png"><img src="https://github.com/KlausMu/esp32-fan-controller/wiki/images/HA_fan_device.png"></a>
 
 # MQTT discovery
 The ESP32 fan controller will automatically be integrated into your Home Assistant installation via <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>.
 Thanks a lot for the contribution from <a href="https://github.com/s4saken">s4saken</a> and <a href="https://github.com/nhangeland">Niklas</a>.
 
-These are the discovery messages for the climate and sensors sent by the esp32 fan controller:
+If you are interested, here are the discovery messages for the climate, please also see
+<a href="https://www.home-assistant.io/integrations/climate.mqtt/">here</a>.
+
 <table>
 <tr>
 <th>Topic</th> <th>Payload</th>
@@ -79,7 +88,51 @@ esp32_fan_controller/config</td>
 ```
 </td>
 </tr>
+</table>
 
+Here are the discovery messages for the fan, please also see
+<a href="https://www.home-assistant.io/integrations/fan.mqtt/">here</a>.
+<table>
+<tr>
+<th>Topic</th> <th>Payload</th>
+</tr>
+<tr>
+<td>homeassistant/fan/<br>
+esp32_fan_controller/config</td>
+<td>
+    
+```json
+{
+  "name":null,
+  "unique_id":"esp32_fan_controller",
+  "object_id":"esp32_fan_controller",
+  "~": "esp32_fan_controller",
+  "icon":"mdi:fan",
+  "command_topic":"~/cmnd/MODE",
+  "state_topic":"~/stat/MODE",
+  "payload_on": "fan_only",
+  "payload_off": "off",
+  "percentage_state_topic": "~/stat/FANPWM",
+  "percentage_command_topic": "~/cmnd/FANPWM",
+  "speed_range_min": 1,
+  "speed_range_max": 255,
+  "availability_topic":"~/stat/STATUS",
+  "dev":{
+      "name":"Fan Controller",
+      "model":"esp32_fan_controller",
+      "identifiers":["esp32_fan_controller"],
+      "manufacturer":"KlausMu"}
+}
+```
+</td>
+</tr></table>
+
+Here are the discovery messages for the sensors, please also see
+<a href="https://www.home-assistant.io/integrations/sensor.mqtt/">here</a>.
+<table>
+<tr>
+<th>Topic</th> <th>Payload</th>
+</tr>
 <tr>
 <td>homeassistant/sensor/<br>
 esp32_fan_controller/humidity/config</td>
@@ -251,6 +304,7 @@ means: either "online" or "offline" is used as payload</td>
 
 <tr>
 <td>homeassistant/climate/<br>esp32_fan_controller/config<br>
+homeassistant/fan/<br>esp32_fan_controller/config<br>
 homeassistant/sensor/<br>esp32_fan_controller/humidity/config<br>
 homeassistant/sensor/<br>esp32_fan_controller/temperature/config<br>
 homeassistant/sensor/<br>esp32_fan_controller/pressure/config<br>
@@ -261,7 +315,7 @@ homeassistant/sensor/<br>esp32_fan_controller/pwm/config<br>
 <td>
 see table above
 </td>
-<td>these are the actual discovery messages for the climate and sensors</td><td>x</td><td>x</td><td></td>
+<td>these are the actual discovery messages for the climate/fan and sensors</td><td>x</td><td>x</td><td></td>
 </tr>
 
 <tr>
