@@ -47,7 +47,7 @@ Via click on "history" you can see the history of the "current temperature" and 
 The ESP32 fan controller will automatically be integrated into your Home Assistant installation via <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>.
 Thanks a lot for the contribution from <a href="https://github.com/s4saken">s4saken</a> and <a href="https://github.com/nhangeland">Niklas</a>.
 
-If you are interested, here are the discovery messages for the climate, please also see
+If you are interested, here is the discovery message for the climate, please also see
 <a href="https://www.home-assistant.io/integrations/climate.mqtt/">here</a>.
 
 <table>
@@ -90,7 +90,7 @@ esp32_fan_controller/config</td>
 </tr>
 </table>
 
-Here are the discovery messages for the fan, please also see
+Here is the discovery message for the fan, please also see
 <a href="https://www.home-assistant.io/integrations/fan.mqtt/">here</a>.
 <table>
 <tr>
