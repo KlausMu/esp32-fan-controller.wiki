@@ -291,7 +291,7 @@ The following table shows how subscriptions and messages are used to control the
 
 <table>
 <tr>
-<th style="width:20%">Topic</th> <th style="width:20%">Payload</th> <th style="width:45%">Remark</th> <th style="width:5%">sent when fan controller boots</th> <th style="width:5%">sent when HA reports "online"</th> <th style="width:5%">Retain</th>
+<th style="width:20%">Topic</th> <th style="width:20%">Payload</th> <th style="width:45%">Remark</th> <th style="width:5%">sent when fan controller boots or reconnects to the MQTT broker</th> <th style="width:5%">sent when HA reports "online"</th> <th style="width:5%">Retain</th>
 </tr>
 
 <tr>
